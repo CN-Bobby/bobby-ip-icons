@@ -1,0 +1,108 @@
+{
+  "schema": "bobby-ip-icon-manifest/v1",
+  "version": "1.0.0",
+  "name": "Bobby IP Icon - Colorful Shiba",
+  "description": "Bobby 个人 IP 图标：戴墨镜的彩色柴犬，七套配色，覆盖 SVG/PNG/ICO/ICNS 与多平台尺寸。",
+  "owner": {
+    "name": "Bobby",
+    "github": "CN-Bobby",
+    "email": "710425747@qq.com"
+  },
+  "repository": "CN-Bobby/bobby-ip-icon-shiba",
+  "rights": "Bobby personal IP. All rights reserved. Not licensed for reuse.",
+  "keywords": [
+    "bobby",
+    "personal-ip",
+    "ip-icon",
+    "shiba",
+    "colorful-shiba",
+    "app-icon",
+    "desktop-icon",
+    "svg",
+    "png",
+    "ico",
+    "icns",
+    "android-adaptive-icon",
+    "ios-app-icon"
+  ],
+  "source": {
+    "format": "svg",
+    "canvas": "420x420 viewBox",
+    "rendered_px": "1260x1260",
+    "background_element": "rect#background",
+    "geometry_note": "All seven variants share identical shiba geometry; only rect#background fill differs."
+  },
+  "palette": [
+    { "id": "shiba-01", "name": "red", "zh": "红", "hex": "#EF4053", "path": "shiba-01" },
+    { "id": "shiba-02", "name": "orange", "zh": "橙", "hex": "#F57429", "path": "shiba-02" },
+    { "id": "shiba-03", "name": "yellow", "zh": "黄", "hex": "#FFDA36", "path": "shiba-03" },
+    { "id": "shiba-04", "name": "green", "zh": "绿", "hex": "#30CA72", "path": "shiba-04" },
+    { "id": "shiba-05", "name": "teal", "zh": "青", "hex": "#00D5C5", "path": "shiba-05" },
+    { "id": "shiba-06", "name": "blue", "zh": "蓝", "hex": "#3475F6", "path": "shiba-06" },
+    { "id": "shiba-07", "name": "purple", "zh": "紫", "hex": "#9250E9", "path": "shiba-07" }
+  ],
+  "platform_rules": {
+    "apple": {
+      "source": "{variant}/apple/AppIcon-1024-unmasked.png",
+      "canvas": "1024x1024",
+      "masking": "system-applied",
+      "do_not": "bake rounded corners into source"
+    },
+    "android_adaptive": {
+      "source": "{variant}/android/adaptive/",
+      "layer_dp": "108x108",
+      "safe_zone_dp": "66x66",
+      "outer_padding_dp": 18,
+      "do_not": "pre-apply mask or shadow to layers"
+    },
+    "windows": {
+      "source": "{variant}/windows/{variant}.ico",
+      "sizes": [16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 80, 96, 128, 256],
+      "background": "transparent exact silhouette"
+    },
+    "web": {
+      "source": "{variant}/web/",
+      "sizes": [16, 32, 48, 64, 180, 192, 512]
+    }
+  },
+  "per_variant_files": {
+    "svg": [
+      "{variant}.svg",
+      "{variant}_unmasked.svg",
+      "{variant}_foreground.svg"
+    ],
+    "master": [
+      "{variant}_exact_alpha.png",
+      "{variant}_unmasked_square.png",
+      "{variant}_foreground.png"
+    ],
+    "apple": [
+      "AppIcon-1024-unmasked.png",
+      "{variant}_unmasked.icns",
+      "{variant}_rounded_preview.icns"
+    ],
+    "android": [
+      "adaptive/ic_launcher_background_{108,216,432,1080}.png",
+      "adaptive/ic_launcher_foreground_{108,216,432,1080}.png",
+      "adaptive/ic_launcher_monochrome_{108,216,432,1080}.png",
+      "adaptive/ic_launcher.xml",
+      "legacy/ic_launcher_{48,72,96,144,192,512}.png"
+    ],
+    "windows": [
+      "{variant}.ico",
+      "AppList.targetsize-{16,20,24,30,32,36,40,48,60,64,72,80,96,256}.png"
+    ]
+  },
+  "previews": [
+    "previews/palette_sheet.png",
+    "previews/platform_masks_all.png",
+    "previews/small_sizes.png"
+  ],
+  "agent_entrypoints": ["AGENTS.md", "README.md", "icon-manifest.json"],
+  "do_not": [
+    "Do not treat this as freely licensed stock art.",
+    "Do not bake rounded corners into app icon source images.",
+    "Do not mix colors across variants.",
+    "Do not edit the shiba paths when changing brand color."
+  ]
+}
