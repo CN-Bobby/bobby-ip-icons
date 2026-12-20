@@ -1,108 +1,218 @@
 {
-  "schema": "bobby-ip-icon-manifest/v1",
-  "version": "1.0.0",
-  "name": "Bobby IP Icon - Colorful Shiba",
-  "description": "Bobby 个人 IP 图标：戴墨镜的彩色柴犬，七套配色，覆盖 SVG/PNG/ICO/ICNS 与多平台尺寸。",
-  "owner": {
-    "name": "Bobby",
-    "github": "CN-Bobby",
-    "email": "710425747@qq.com"
-  },
-  "repository": "CN-Bobby/bobby-ip-icon-shiba",
-  "rights": "Bobby personal IP. All rights reserved. Not licensed for reuse.",
-  "keywords": [
-    "bobby",
-    "personal-ip",
-    "ip-icon",
-    "shiba",
-    "colorful-shiba",
-    "app-icon",
-    "desktop-icon",
-    "svg",
-    "png",
-    "ico",
-    "icns",
-    "android-adaptive-icon",
-    "ios-app-icon"
-  ],
-  "source": {
-    "format": "svg",
-    "canvas": "420x420 viewBox",
-    "rendered_px": "1260x1260",
-    "background_element": "rect#background",
-    "geometry_note": "All seven variants share identical shiba geometry; only rect#background fill differs."
-  },
-  "palette": [
-    { "id": "shiba-01", "name": "red", "zh": "红", "hex": "#EF4053", "path": "shiba-01" },
-    { "id": "shiba-02", "name": "orange", "zh": "橙", "hex": "#F57429", "path": "shiba-02" },
-    { "id": "shiba-03", "name": "yellow", "zh": "黄", "hex": "#FFDA36", "path": "shiba-03" },
-    { "id": "shiba-04", "name": "green", "zh": "绿", "hex": "#30CA72", "path": "shiba-04" },
-    { "id": "shiba-05", "name": "teal", "zh": "青", "hex": "#00D5C5", "path": "shiba-05" },
-    { "id": "shiba-06", "name": "blue", "zh": "蓝", "hex": "#3475F6", "path": "shiba-06" },
-    { "id": "shiba-07", "name": "purple", "zh": "紫", "hex": "#9250E9", "path": "shiba-07" }
-  ],
+  "schema": "bobby-ip-icons/manifest/v2",
+  "version": "2.0.0",
+  "updated": "2026-12-20",
+  "owner": "Bobby (CN-Bobby)",
+  "license": "See LICENSE.md - Bobby personal IP, no reuse without permission",
+  "description": "Bobby 个人 IP 图标库：多系列、多平台、可持续扩展",
   "platform_rules": {
-    "apple": {
-      "source": "{variant}/apple/AppIcon-1024-unmasked.png",
-      "canvas": "1024x1024",
-      "masking": "system-applied",
-      "do_not": "bake rounded corners into source"
+    "apple": "正方形未遮罩源图，系统加圆角，不提审 rounded_preview",
+    "android": "108dp 画布，前景限制在 66dp 安全区，三层自适应图标",
+    "windows": "透明轮廓 ICO，16-256px 共 15 条目",
+    "web": "favicon 16/32/48/64 + apple-touch 180 + PWA 192/512"
+  },
+  "platform_dirs": {
+    "svg": "原始 / 未遮罩 / 前景 SVG",
+    "master": "高清母版 PNG（透明 / 方形 / 前景）",
+    "apple": "AppIcon-1024 + iOS 全套 + ICNS",
+    "android": "adaptive 108dp 三层 + legacy 正方形",
+    "windows": "15 尺寸 ICO + AppList PNG",
+    "web": "favicon + apple-touch-icon"
+  },
+  "series": [
+    {
+      "id": "shiba",
+      "name": "彩色柴犬",
+      "name_en": "Colorful Shiba",
+      "kind": "colorway",
+      "description": "同一柴犬造型的 7 种配色变体",
+      "source_dir": "source/shiba",
+      "icons_dir": "icons/shiba",
+      "variants": [
+        {
+          "id": "shiba-01",
+          "label": "红",
+          "color": "#EF4053",
+          "dir": "icons/shiba/shiba-01",
+          "svg": "icons/shiba/shiba-01/svg/shiba-01.svg",
+          "master_transparent": "icons/shiba/shiba-01/master/shiba-01_exact_alpha.png",
+          "master_unmasked": "icons/shiba/shiba-01/master/shiba-01_unmasked_square.png",
+          "apple_main": "icons/shiba/shiba-01/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/shiba/shiba-01/windows/shiba-01.ico",
+          "file_count": 70
+        },
+        {
+          "id": "shiba-02",
+          "label": "橙",
+          "color": "#F57429",
+          "dir": "icons/shiba/shiba-02",
+          "svg": "icons/shiba/shiba-02/svg/shiba-02.svg",
+          "master_transparent": "icons/shiba/shiba-02/master/shiba-02_exact_alpha.png",
+          "master_unmasked": "icons/shiba/shiba-02/master/shiba-02_unmasked_square.png",
+          "apple_main": "icons/shiba/shiba-02/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/shiba/shiba-02/windows/shiba-02.ico",
+          "file_count": 70
+        },
+        {
+          "id": "shiba-03",
+          "label": "黄",
+          "color": "#FFDA36",
+          "dir": "icons/shiba/shiba-03",
+          "svg": "icons/shiba/shiba-03/svg/shiba-03.svg",
+          "master_transparent": "icons/shiba/shiba-03/master/shiba-03_exact_alpha.png",
+          "master_unmasked": "icons/shiba/shiba-03/master/shiba-03_unmasked_square.png",
+          "apple_main": "icons/shiba/shiba-03/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/shiba/shiba-03/windows/shiba-03.ico",
+          "file_count": 70
+        },
+        {
+          "id": "shiba-04",
+          "label": "绿",
+          "color": "#30CA72",
+          "dir": "icons/shiba/shiba-04",
+          "svg": "icons/shiba/shiba-04/svg/shiba-04.svg",
+          "master_transparent": "icons/shiba/shiba-04/master/shiba-04_exact_alpha.png",
+          "master_unmasked": "icons/shiba/shiba-04/master/shiba-04_unmasked_square.png",
+          "apple_main": "icons/shiba/shiba-04/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/shiba/shiba-04/windows/shiba-04.ico",
+          "file_count": 70
+        },
+        {
+          "id": "shiba-05",
+          "label": "青",
+          "color": "#00D5C5",
+          "dir": "icons/shiba/shiba-05",
+          "svg": "icons/shiba/shiba-05/svg/shiba-05.svg",
+          "master_transparent": "icons/shiba/shiba-05/master/shiba-05_exact_alpha.png",
+          "master_unmasked": "icons/shiba/shiba-05/master/shiba-05_unmasked_square.png",
+          "apple_main": "icons/shiba/shiba-05/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/shiba/shiba-05/windows/shiba-05.ico",
+          "file_count": 70
+        },
+        {
+          "id": "shiba-06",
+          "label": "蓝",
+          "color": "#3475F6",
+          "dir": "icons/shiba/shiba-06",
+          "svg": "icons/shiba/shiba-06/svg/shiba-06.svg",
+          "master_transparent": "icons/shiba/shiba-06/master/shiba-06_exact_alpha.png",
+          "master_unmasked": "icons/shiba/shiba-06/master/shiba-06_unmasked_square.png",
+          "apple_main": "icons/shiba/shiba-06/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/shiba/shiba-06/windows/shiba-06.ico",
+          "file_count": 70
+        },
+        {
+          "id": "shiba-07",
+          "label": "紫",
+          "color": "#9250E9",
+          "dir": "icons/shiba/shiba-07",
+          "svg": "icons/shiba/shiba-07/svg/shiba-07.svg",
+          "master_transparent": "icons/shiba/shiba-07/master/shiba-07_exact_alpha.png",
+          "master_unmasked": "icons/shiba/shiba-07/master/shiba-07_unmasked_square.png",
+          "apple_main": "icons/shiba/shiba-07/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/shiba/shiba-07/windows/shiba-07.ico",
+          "file_count": 70
+        }
+      ],
+      "variant_count": 7,
+      "file_count": 494
     },
-    "android_adaptive": {
-      "source": "{variant}/android/adaptive/",
-      "layer_dp": "108x108",
-      "safe_zone_dp": "66x66",
-      "outer_padding_dp": 18,
-      "do_not": "pre-apply mask or shadow to layers"
-    },
-    "windows": {
-      "source": "{variant}/windows/{variant}.ico",
-      "sizes": [16, 20, 24, 30, 32, 36, 40, 48, 60, 64, 72, 80, 96, 128, 256],
-      "background": "transparent exact silhouette"
-    },
-    "web": {
-      "source": "{variant}/web/",
-      "sizes": [16, 32, 48, 64, 180, 192, 512]
+    {
+      "id": "beagle-sunglasses",
+      "name": "墨镜比格犬",
+      "name_en": "Sunglasses Beagle",
+      "kind": "semantic",
+      "description": "同一比格犬造型的 7 种语义图标，右上角带特征徽章",
+      "source_dir": "source/beagle-sunglasses",
+      "icons_dir": "icons/beagle-sunglasses",
+      "variants": [
+        {
+          "id": "main-agent",
+          "label": "主智能体",
+          "en": "Main Agent",
+          "dir": "icons/beagle-sunglasses/main-agent",
+          "svg": "icons/beagle-sunglasses/main-agent/svg/main-agent.svg",
+          "master_transparent": "icons/beagle-sunglasses/main-agent/master/main-agent_exact_alpha.png",
+          "master_unmasked": "icons/beagle-sunglasses/main-agent/master/main-agent_unmasked_square.png",
+          "apple_main": "icons/beagle-sunglasses/main-agent/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/beagle-sunglasses/main-agent/windows/main-agent.ico",
+          "file_count": 70
+        },
+        {
+          "id": "keyword",
+          "label": "关键词",
+          "en": "Keyword",
+          "dir": "icons/beagle-sunglasses/keyword",
+          "svg": "icons/beagle-sunglasses/keyword/svg/keyword.svg",
+          "master_transparent": "icons/beagle-sunglasses/keyword/master/keyword_exact_alpha.png",
+          "master_unmasked": "icons/beagle-sunglasses/keyword/master/keyword_unmasked_square.png",
+          "apple_main": "icons/beagle-sunglasses/keyword/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/beagle-sunglasses/keyword/windows/keyword.ico",
+          "file_count": 70
+        },
+        {
+          "id": "vision",
+          "label": "视觉识别",
+          "en": "Vision",
+          "dir": "icons/beagle-sunglasses/vision",
+          "svg": "icons/beagle-sunglasses/vision/svg/vision.svg",
+          "master_transparent": "icons/beagle-sunglasses/vision/master/vision_exact_alpha.png",
+          "master_unmasked": "icons/beagle-sunglasses/vision/master/vision_unmasked_square.png",
+          "apple_main": "icons/beagle-sunglasses/vision/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/beagle-sunglasses/vision/windows/vision.ico",
+          "file_count": 70
+        },
+        {
+          "id": "trend",
+          "label": "趋势",
+          "en": "Trend",
+          "dir": "icons/beagle-sunglasses/trend",
+          "svg": "icons/beagle-sunglasses/trend/svg/trend.svg",
+          "master_transparent": "icons/beagle-sunglasses/trend/master/trend_exact_alpha.png",
+          "master_unmasked": "icons/beagle-sunglasses/trend/master/trend_unmasked_square.png",
+          "apple_main": "icons/beagle-sunglasses/trend/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/beagle-sunglasses/trend/windows/trend.ico",
+          "file_count": 70
+        },
+        {
+          "id": "data",
+          "label": "数据",
+          "en": "Data",
+          "dir": "icons/beagle-sunglasses/data",
+          "svg": "icons/beagle-sunglasses/data/svg/data.svg",
+          "master_transparent": "icons/beagle-sunglasses/data/master/data_exact_alpha.png",
+          "master_unmasked": "icons/beagle-sunglasses/data/master/data_unmasked_square.png",
+          "apple_main": "icons/beagle-sunglasses/data/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/beagle-sunglasses/data/windows/data.ico",
+          "file_count": 70
+        },
+        {
+          "id": "idea",
+          "label": "创意",
+          "en": "Idea",
+          "dir": "icons/beagle-sunglasses/idea",
+          "svg": "icons/beagle-sunglasses/idea/svg/idea.svg",
+          "master_transparent": "icons/beagle-sunglasses/idea/master/idea_exact_alpha.png",
+          "master_unmasked": "icons/beagle-sunglasses/idea/master/idea_unmasked_square.png",
+          "apple_main": "icons/beagle-sunglasses/idea/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/beagle-sunglasses/idea/windows/idea.ico",
+          "file_count": 70
+        },
+        {
+          "id": "automation",
+          "label": "自动化",
+          "en": "Automation",
+          "dir": "icons/beagle-sunglasses/automation",
+          "svg": "icons/beagle-sunglasses/automation/svg/automation.svg",
+          "master_transparent": "icons/beagle-sunglasses/automation/master/automation_exact_alpha.png",
+          "master_unmasked": "icons/beagle-sunglasses/automation/master/automation_unmasked_square.png",
+          "apple_main": "icons/beagle-sunglasses/automation/apple/AppIcon-1024-unmasked.png",
+          "windows_ico": "icons/beagle-sunglasses/automation/windows/automation.ico",
+          "file_count": 70
+        }
+      ],
+      "variant_count": 7,
+      "file_count": 492
     }
-  },
-  "per_variant_files": {
-    "svg": [
-      "{variant}.svg",
-      "{variant}_unmasked.svg",
-      "{variant}_foreground.svg"
-    ],
-    "master": [
-      "{variant}_exact_alpha.png",
-      "{variant}_unmasked_square.png",
-      "{variant}_foreground.png"
-    ],
-    "apple": [
-      "AppIcon-1024-unmasked.png",
-      "{variant}_unmasked.icns",
-      "{variant}_rounded_preview.icns"
-    ],
-    "android": [
-      "adaptive/ic_launcher_background_{108,216,432,1080}.png",
-      "adaptive/ic_launcher_foreground_{108,216,432,1080}.png",
-      "adaptive/ic_launcher_monochrome_{108,216,432,1080}.png",
-      "adaptive/ic_launcher.xml",
-      "legacy/ic_launcher_{48,72,96,144,192,512}.png"
-    ],
-    "windows": [
-      "{variant}.ico",
-      "AppList.targetsize-{16,20,24,30,32,36,40,48,60,64,72,80,96,256}.png"
-    ]
-  },
-  "previews": [
-    "previews/palette_sheet.png",
-    "previews/platform_masks_all.png",
-    "previews/small_sizes.png"
-  ],
-  "agent_entrypoints": ["AGENTS.md", "README.md", "icon-manifest.json"],
-  "do_not": [
-    "Do not treat this as freely licensed stock art.",
-    "Do not bake rounded corners into app icon source images.",
-    "Do not mix colors across variants.",
-    "Do not edit the shiba paths when changing brand color."
   ]
 }

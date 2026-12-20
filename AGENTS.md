@@ -1,55 +1,57 @@
-# AGENTS.md — Bobby IP Icon 仓库操作规则
+# AGENTS.md
 
-本文件给 AI agent / 自动化工具阅读。人请看 `README.md`，程序请看 `icon-manifest.json`。
+给 AI agent 与自动化脚本的仓库操作指南。人读请用 README.md。
 
-## 仓库身份
+## 仓库是什么
 
-- 仓库：`CN-Bobby/bobby-ip-icon-shiba`
-- 用途：Bobby 个人 IP 的彩色柴犬图标资产库
-- 版本：`1.0.0`
-- 权属：Bobby 个人 IP，未授权复用
+Bobby 个人 IP 图标库。按「系列 → 变体 → 平台」组织，可持续加入新 IP 图标。当前两个系列：`shiba`（7 配色）、`beagle-sunglasses`（7 语义）。
 
-## 资产定位规则
+## 读取约定
 
-| 需求 | 正确文件 | 禁止 |
+- 想知道有哪些系列/变体/文件：`icon-manifest.json` 是唯一权威来源。
+- `source/<系列>/` 是不可变的原始矢量源，永不修改。
+- `icons/<系列>/<变体>/` 是生成产物，可整体重建。
+- `catalog/` 是视觉总览，仅用于快速比对，不作为生成输入。
+
+## 文件可用性
+
+| 文件 | 用途 | 能否直接提交应用商店 |
 |---|---|---|
-| Apple App Icon 1024 主图 | `shiba-0X/apple/AppIcon-1024-unmasked.png` | 不要用 `*_rounded_preview.icns` 提交 |
-| iOS 具体尺寸 | `shiba-0X/apple/ios/` | 不要从透明母版自行加圆角 |
-| Android 自适应图标 | `shiba-0X/android/adaptive/` | 不要给前景/背景层预加遮罩或阴影 |
-| Android 旧版 / 商店 | `shiba-0X/android/legacy/` | 不要使用透明圆角版 |
-| Windows 桌面 ICO | `shiba-0X/windows/shiba-0X.ico` | 不要用未遮罩方形图当桌面图标 |
-| Web favicon | `shiba-0X/web/` | 小尺寸优先用透明轮廓版 |
-| 可编辑矢量源 | `shiba-0X/svg/shiba-0X.svg` | 不要从 PNG 反推矢量 |
+| `master/*_exact_alpha.png` | 忠实透明母版（含真实圆角） | 否（仅母版/设计稿） |
+| `master/*_unmasked_square.png` | 未遮罩方形母版 | 否（母版） |
+| `apple/AppIcon-1024-unmasked.png` | Apple 主图 | 是 |
+| `apple/*_unmasked.icns` | macOS 未遮罩图标 | 是 |
+| `apple/*_rounded_preview.icns` | 圆角效果预览 | **否**，仅预览 |
+| `android/adaptive/*` | 自适应图标三层 + XML | 是 |
+| `android/legacy/*` | 旧版启动器/商店 | 是 |
+| `windows/*.ico` | Windows 桌面 | 是 |
+| `web/*` | favicon / PWA | 是 |
+| `svg/*_unmasked.svg` / `*_foreground.svg` | 未遮罩 / 前景矢量源 | 是（作为源） |
 
-## 不可违反的设计约束
+## 平台规则（务必遵守）
 
-1. **不要烘焙圆角**：Apple / Android 应用图标源图必须是正方形、未遮罩；系统负责圆角或形状遮罩。预烘焙圆角会导致双重圆角、锯齿高光或边缘不一致。
-2. **Windows ICO 保留透明轮廓**：桌面图标使用 `master/*_exact_alpha.png` 生成的版本，透明区域 RGB 已清理，无棋盘格灰边。
-3. **Android 安全区**：前景内容必须位于 108dp 画布中央 66dp 区域内，外侧 18dp 留给系统效果。
-4. **配色不得混用**：七套图的图形几何完全一致，只有背景色不同；替换颜色时只改 `id="background"` 的 `fill`，不要改动柴犬路径。
-5. **不要重新生成小尺寸**：仓库已提供各平台精确尺寸；如必须重新采样，使用 LANCZOS 并保留透明通道。
+1. **不要烘焙圆角**：Apple / Android 应用图标必须是正方形、无圆角、无透明像素；系统自行遮罩。仓库里的 `*_unmasked_*` 才是提审素材。
+2. **Windows 用透明轮廓**：`windows/*.ico` 保留原始透明轮廓，含 16–256px 共 15 个条目。
+3. **Android 安全区**：自适应前景内容限制在 108dp 画布的 66dp 中心圆内，不要放重要信息在边缘。
+4. **小尺寸可读**：低于 32px 时细线可能糊，优先用 `*_exact_alpha` 的粗轮廓版本。
 
-## 颜色映射
+## 新增系列 SOP
 
-| ID | 名称 | HEX | 目录 |
-|---|---|---|---|
-| shiba-01 | red | `#EF4053` | `shiba-01/` |
-| shiba-02 | orange | `#F57429` | `shiba-02/` |
-| shiba-03 | yellow | `#FFDA36` | `shiba-03/` |
-| shiba-04 | green | `#30CA72` | `shiba-04/` |
-| shiba-05 | teal | `#00D5C5` | `shiba-05/` |
-| shiba-06 | blue | `#3475F6` | `shiba-06/` |
-| shiba-07 | purple | `#9250E9` | `shiba-07/` |
+1. 把原始 SVG 放进 `source/<新系列>/`，保持文件名与变体 ID 一致。
+2. 用 `tools/` 里的生成脚本（或复用 `build_beagle_icons.py` 的 `render_svg` + 平台导出）产出到 `icons/<新系列>/<变体>/`，每个变体包含：`svg/`、`master/`、`apple/`、`android/`、`windows/`、`web/`。
+3. 在 `icon-manifest.json` 追加一个 series 对象，填写 `id`、`name`、`variants`、`source_dir`、`icons_dir`、`palette`（若有）。
+4. 重新生成 `catalog/` 总览图。
+5. 更新 README.md 的系列总览表。
+6. 提交信息格式：`feat(icons): add <系列名> series`。
 
-## 推荐读取顺序
+## 改 series.json / manifest 时
 
-1. `icon-manifest.json` — 结构化元数据
-2. `README.md` — 人类说明与视觉链接
-3. `previews/palette_sheet.png` — 七色白底/深色底确认
-4. `previews/platform_masks_all.png` — 平台遮罩确认
+- 变体 ID 必须与 `source/<系列>/<变体>.svg` 和 `icons/<系列>/<变体>/` 目录名完全一致。
+- 配色 HEX 用 6 位大写，带 `#`。
 
-## 回答用户时的措辞
+## 不要做的事
 
-- 明确说明使用的是哪个配色 ID 与哪个平台目录。
-- 若用户要求“桌面图标”，给 `.ico`；若要求“App 图标”，给 `AppIcon-1024-unmasked.png` 或 Android adaptive 层。
-- 不要声称这些图标可以自由商用；权属为 Bobby 个人 IP。
+- 不要删除或修改 `source/` 下的原始 SVG。
+- 不要把 `*_rounded_preview.*` 当作提审素材。
+- 不要把生成脚本的中间预览图提交进 `icons/`。
+- 不要改动平台目录结构（工具链按固定路径读取）。

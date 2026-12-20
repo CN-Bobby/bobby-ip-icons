@@ -1,58 +1,94 @@
-# Bobby IP Icon — 彩色柴犬
+# Bobby IP Icons
 
-> Bobby 个人 IP 图标资产库：同一只戴墨镜的柴犬，七套配色，覆盖 SVG / PNG / ICO / ICNS 与多平台尺寸。
+> Bobby 个人 IP 图标库 — 彩色柴犬 + 墨镜比格犬，多平台、多尺寸、可持续扩展。
 
-这是 Bobby（GitHub: [CN-Bobby](https://github.com/CN-Bobby)）的个人 IP 图标项目。主体形象为彩色柴犬，含橙色耳朵、白色面部、黑色墨镜与青色镜片高光。仓库同时提供人读文档、agent 可读规则和机器可读清单，方便人与 AI 快速定位正确文件。
+Bobby 的个人 IP 图标资产总库。每个图标系列都从**原始矢量源**生成完整的 Apple / Android / Windows / Web 平台导出，遵循各平台官方圆角与安全区规范。仓库名不含具体角色，方便后续持续加入新 IP 图标。
 
-## 配色总览
+## 系列总览
 
-| 目录 | 颜色 | HEX | 预览 |
+| 系列 | 目录 | 变体 | 说明 |
 |---|---|---|---|
-| [`shiba-01`](shiba-01) | 红 | `#EF4053` | [PNG](shiba-01/master/shiba-01_exact_alpha.png) |
-| [`shiba-02`](shiba-02) | 橙 | `#F57429` | [PNG](shiba-02/master/shiba-02_exact_alpha.png) |
-| [`shiba-03`](shiba-03) | 黄 | `#FFDA36` | [PNG](shiba-03/master/shiba-03_exact_alpha.png) |
-| [`shiba-04`](shiba-04) | 绿 | `#30CA72` | [PNG](shiba-04/master/shiba-04_exact_alpha.png) |
-| [`shiba-05`](shiba-05) | 青 | `#00D5C5` | [PNG](shiba-05/master/shiba-05_exact_alpha.png) |
-| [`shiba-06`](shiba-06) | 蓝 | `#3475F6` | [PNG](shiba-06/master/shiba-06_exact_alpha.png) |
-| [`shiba-07`](shiba-07) | 紫 | `#9250E9` | [PNG](shiba-07/master/shiba-07_exact_alpha.png) |
+| 彩色柴犬 Shiba | [`icons/shiba/`](icons/shiba/) | 7 | 同一柴犬造型的 7 种配色（红/橙/黄/绿/青/蓝/紫） |
+| 墨镜比格犬 Beagle | [`icons/beagle-sunglasses/`](icons/beagle-sunglasses/) | 7 | 同一比格犬造型的 7 种语义（主智能体/关键词/视觉/趋势/数据/创意/自动化） |
 
-整体预览：[palette_sheet.png](previews/palette_sheet.png) · [平台遮罩效果](previews/platform_masks_all.png) · [小尺寸可读性](previews/small_sizes.png)
+视觉总览见 [`catalog/`](catalog/)。
 
-## 每个配色目录里有什么
+### 柴犬配色
+
+| 变体 | 底色 |
+|---|---|
+| shiba-01 | `#EF4053` 红 |
+| shiba-02 | `#F57429` 橙 |
+| shiba-03 | `#FFDA36` 黄 |
+| shiba-04 | `#30CA72` 绿 |
+| shiba-05 | `#00D5C5` 青 |
+| shiba-06 | `#3475F6` 蓝 |
+| shiba-07 | `#9250E9` 紫 |
+
+### 比格犬语义
+
+| 变体 | 含义 |
+|---|---|
+| main-agent | 主智能体 |
+| keyword | 关键词 |
+| vision | 视觉识别 |
+| trend | 趋势 |
+| data | 数据 |
+| idea | 创意 |
+| automation | 自动化 |
+
+## 仓库结构
 
 ```text
-shiba-0X/
-├── svg/                 原始 SVG / 未遮罩方形 SVG / 前景 SVG
-├── master/              忠实透明 PNG / 未遮罩方形 PNG / 前景 PNG
-├── apple/               AppIcon-1024-unmasked.png + iOS 常用尺寸 + ICNS
-├── android/
-│   ├── adaptive/        108dp 前景/背景/单色层 + ic_launcher.xml
-│   └── legacy/          旧版启动器与商店用正方形图标
-├── windows/             15 尺寸 ICO + AppList 目标尺寸 PNG
-└── web/                 favicon 与 Apple Touch Icon
+bobby-ip-icons/
+├── README.md                 本文件（人读）
+├── AGENTS.md                 agent 操作指南与新增系列 SOP
+├── icon-manifest.json        机器可读总清单
+├── LICENSE.md                权属声明
+├── catalog/                  全库视觉总览
+├── source/                   原始矢量源（按系列隔离）
+│   ├── shiba/                shiba-01..07.svg
+│   └── beagle-sunglasses/    main-agent..automation.svg
+├── icons/                    生成产物（按系列 → 变体 → 平台）
+│   ├── shiba/
+│   │   ├── shiba-01/
+│   │   │   ├── svg/          原始 / 未遮罩 / 前景 SVG
+│   │   │   ├── master/       高清母版 PNG（透明 / 方形 / 前景）
+│   │   │   ├── apple/        AppIcon-1024 + iOS 全套 + ICNS
+│   │   │   ├── android/      adaptive 108dp 三层 + legacy
+│   │   │   ├── windows/      15 尺寸 ICO + AppList PNG
+│   │   │   └── web/          favicon + apple-touch-icon
+│   │   └── ...
+│   └── beagle-sunglasses/
+│       └── ...
+└── tools/                    可复用生成脚本
 ```
 
-## 快速使用
+## 怎么用
 
-- **Windows 桌面 / 快捷方式**：用 `shiba-0X/windows/shiba-0X.ico`
-- **iOS / macOS App 图标**：用 `shiba-0X/apple/AppIcon-1024-unmasked.png`，拖入 Xcode `Assets.xcassets → AppIcon`
-- **Android 自适应图标**：用 `shiba-0X/android/adaptive/` 中的前景、背景、单色层与 XML
-- **网站 favicon**：用 `shiba-0X/web/`
-- **继续设计 / 改色**：用 `shiba-0X/svg/` 里的真 SVG
+### Windows 桌面 / 快捷方式
+用对应变体目录下的 `windows/<名称>.ico`，右键 → 属性 → 更改图标 → 浏览选中。
 
-## 关键规则
+### iOS / macOS App
+用 `apple/AppIcon-1024-unmasked.png` 拖入 Xcode `Assets.xcassets → AppIcon`。圆角由系统遮罩，不要用 `*_rounded_preview.icns` 提审。
 
-1. App 图标必须是**未遮罩正方形**，圆角/形状由系统添加。不要把圆角烘焙进 Apple / Android 源图。
-2. Windows 桌面图标使用**忠实透明轮廓**版本，保留原始圆角矩形底板。
-3. Android 前景内容控制在 **66dp 安全区**内，外侧 18dp 留给系统遮罩和视差效果。
-4. 七套配色的图形完全一致，仅 `id="background"` 的 `fill` 不同。
+### Android App
+`android/adaptive/` 下的 `ic_launcher_background` / `foreground` / `monochrome` 分别放入对应 `res/mipmap-*`，`ic_launcher.xml` 放入 `res/mipmap-anydpi-v26/`。前景已控制在 66dp 安全区内。旧版启动器用 `android/legacy/`。
 
-## 给 AI / Agent
+### Web / PWA
+`web/` 下 `favicon-32.png`、`favicon-180.png`、`favicon-192/512.png` 分别用于浏览器标签、Apple Touch、PWA。
 
-- 先读 [`AGENTS.md`](AGENTS.md) 获取操作规则。
-- 再读 [`icon-manifest.json`](icon-manifest.json) 获取机器可读的配色、路径与平台映射。
-- 需要确认视觉时看 [`previews/`](previews/)。
+## 平台规范要点
+
+- **Apple / Android 应用图标**：交付正方形、不烘焙圆角、无透明的源图，圆角/形状由系统遮罩。
+- **Windows 桌面图标**：保留透明轮廓，提供多尺寸 ICO。
+- **Android 自适应图标**：前景内容控制在 66dp 可见安全区内（108dp 画布），不要自带圆角或阴影。
+- **母版**：`master/*_exact_alpha.png` 为忠实透明原图；`*_unmasked_square.png` 为未遮罩方形源。
+
+## 新增图标系列
+
+见 [`AGENTS.md`](AGENTS.md) 的「新增系列 SOP」。核心三步：源 SVG 放进 `source/<新系列>/`，生成产物放进 `icons/<新系列>/`，更新 `icon-manifest.json`。
 
 ## 权属
 
-版权所有 © 2026 Bobby。本项目为 Bobby 个人 IP 图标资产，未授权他人复用、改造或商业分发。详见 [LICENSE.md](LICENSE.md)。
+Bobby 个人 IP，详见 [`LICENSE.md`](LICENSE.md)。未经授权不得复用。
