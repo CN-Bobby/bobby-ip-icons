@@ -45,11 +45,14 @@ bobby-ip-icons/
 ├── AGENTS.md                 agent 操作指南与新增系列 SOP
 ├── icon-manifest.json        机器可读总清单
 ├── LICENSE.md                权属声明
-├── catalog/                  全库视觉总览
-├── source/                   原始矢量源（按系列隔离）
+├── catalog/                  派生预览（只给人看，非生成输入）
+│   ├── all-series.png        跨系列总览（14 个变体）
+│   ├── shiba/                系列预览：palette_sheet.png / platform_masks_all.png / small_sizes.png
+│   └── beagle-sunglasses/    系列预览：palette_sheet.png / platform_masks_all.png / small_sizes.png
+├── source/                   原始矢量源（按系列隔离，唯一手改入口）
 │   ├── shiba/                shiba-01..07.svg
 │   └── beagle-sunglasses/    main-agent..automation.svg
-├── icons/                    生成产物（按系列 → 变体 → 平台）
+├── icons/                    生成产物（按系列 → 变体 → 平台，不含预览）
 │   ├── shiba/
 │   │   ├── shiba-01/
 │   │   │   ├── svg/          原始 / 未遮罩 / 前景 SVG
@@ -84,6 +87,7 @@ bobby-ip-icons/
 - **Windows 桌面图标**：保留透明轮廓，提供多尺寸 ICO。
 - **Android 自适应图标**：前景内容控制在 66dp 可见安全区内（108dp 画布），不要自带圆角或阴影。
 - **母版**：`master/*_exact_alpha.png` 为忠实透明原图；`*_unmasked_square.png` 为未遮罩方形源。
+- **预览与产物分离**：`catalog/` 只放总览与系列预览图；`icons/` 只放可直接交付的产物，不放 `previews/`、编辑器画布文件（`*.miora`）等中间物。
 
 ## 新增图标系列
 
