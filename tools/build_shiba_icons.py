@@ -1,10 +1,18 @@
+"""Build the colorful-shiba icon family (7 colorways).
+
+Usage
+-----
+    python tools/build_shiba_icons.py [--series <id>]
+
+Reads ``source/<series>/shiba-*.svg``; writes ``icons/<series>/<variant>/`` and
+previews in ``catalog/<series>/``. Requires Pillow, numpy, svglib, reportlab.
+"""
 from __future__ import annotations
 
-import importlib.util
+import argparse
 import io
 import re
-import shutil
-import zipfile
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -12,14 +20,13 @@ from PIL import Image, ImageDraw
 from reportlab.graphics import renderPM
 from svglib.svglib import svg2rlg
 
-SRC_DIR = Path(r"C:/Users/Administrator/Desktop/shiba")
-OUT = Path(r"D:/GITHUB_SKILL操作/workbench/shiba_fullset")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import icon_export_lib as lib  # noqa: E402
 
-# Reuse the platform-export helpers from the v2 icon pack.
-V2_PATH = Path(r"D:/GITHUB_SKILL操作/workbench/make_coolcat_icons_v2.py")
-spec = importlib.util.spec_from_file_location("v2icons", V2_PATH)
-v2 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(v2)
+SRC_DIR = REPO_ROOT / "source" / "shiba"
+OUT = REPO_ROOT / "icons" / "shiba"
+PREVIEW_DIR = REPO_ROOT / "catalog" / "shiba"
 
 MASTER_PX = 1260
 IOS_SIZES = [
@@ -98,26 +105,26 @@ def build_one(name: str, faithful_svg: str, unmasked_svg: str, foreground_svg: s
     resize(unmasked, 1024).save(root / "apple" / "AppIcon-1024-unmasked.png")
     for label, size in IOS_SIZES:
         resize(unmasked, size).save(root / "apple" / "ios" / f"{label}.png")
-    v2.save_icns(unmasked, root / "apple" / f"{name}_unmasked.icns")
-    v2.save_icns(faithful, root / "apple" / f"{name}_rounded_preview.icns")
+    lib.save_icns(unmasked, root / "apple" / f"{name}_unmasked.icns")
+    lib.save_icns(faithful, root / "apple" / f"{name}_rounded_preview.icns")
 
     # Android adaptive
     rgb = hex_to_rgb(color)
     for size in [108, 216, 432, 1080]:
         Image.new("RGB", (size, size), rgb).save(root / "android" / "adaptive" / f"ic_launcher_background_{size}.png")
-        fg = v2.place_crop(foreground, size, 66 / 108)
+        fg = lib.place_crop(foreground, size, 66 / 108)
         fg.save(root / "android" / "adaptive" / f"ic_launcher_foreground_{size}.png")
         mono = fg.copy()
         arr = np.array(mono)
         arr[:, :, :3] = 255
         Image.fromarray(arr, "RGBA").save(root / "android" / "adaptive" / f"ic_launcher_monochrome_{size}.png")
-    v2.write_android_xml(root / "android" / "adaptive" / "ic_launcher.xml")
+    lib.write_android_xml(root / "android" / "adaptive" / "ic_launcher.xml")
 
     for size in [48, 72, 96, 144, 192, 512]:
         resize(unmasked, size).save(root / "android" / "legacy" / f"ic_launcher_{size}.png")
 
     # Windows
-    v2.save_ico(faithful, root / "windows" / f"{name}.ico")
+    lib.save_ico(faithful, root / "windows" / f"{name}.ico")
     for size in WIN_SIZES:
         resize(faithful, size).save(root / "windows" / f"AppList.targetsize-{size}.png")
 
@@ -131,8 +138,8 @@ def build_one(name: str, faithful_svg: str, unmasked_svg: str, foreground_svg: s
 
 
 def make_previews(entries: list[dict]) -> None:
-    prev = OUT / "previews"
-    prev.mkdir(exist_ok=True)
+    prev = PREVIEW_DIR
+    prev.mkdir(parents=True, exist_ok=True)
 
     # All colors on white and dark backgrounds.
     sheet = Image.new("RGB", (1180, 660), (238, 238, 238))
@@ -178,40 +185,14 @@ def make_previews(entries: list[dict]) -> None:
     small.save(prev / "small_sizes.png")
 
 
-def write_readme() -> None:
-    text = """# Shiba 全套配色图标包
-
-源目录：`C:\\Users\\Administrator\\Desktop\\shiba\\`，共 7 个真 SVG：
-
-| 文件 | 底色 |
-|---|---|
-| shiba-01 | #EF4053 红 |
-| shiba-02 | #F57429 橙 |
-| shiba-03 | #FFDA36 黄 |
-| shiba-04 | #30CA72 绿 |
-| shiba-05 | #00D5C5 青 |
-| shiba-06 | #3475F6 蓝 |
-| shiba-07 | #9250E9 紫 |
-
-每个配色目录内结构一致：
-
-- `svg/`：原始 SVG + 未遮罩方形 SVG + 前景 SVG
-- `master/`：忠实透明 PNG、未遮罩方形 PNG、前景 PNG
-- `apple/`：1024 未遮罩主图、iOS 尺寸、未遮罩 ICNS、圆角预览 ICNS
-- `android/adaptive/`：108dp 前景/背景/单色层 + `ic_launcher.xml`
-- `android/legacy/`：旧版启动器/商店用正方形图标
-- `windows/`：15 尺寸 ICO + AppList 目标尺寸 PNG
-- `web/`：favicon 与 Apple Touch Icon
-
-规范同上一版：App 图标用未遮罩方形，系统遮罩圆角；Windows ICO 用忠实透明轮廓；Android 前景控制在 66dp 安全区。
-
-`previews/palette_sheet.png`：七色白底/深色底总览。
-`previews/platform_masks_all.png`：七色平台遮罩预览。
-"""
-    (OUT / "README.md").write_text(text, encoding="utf-8")
-
-
 def main() -> None:
+    global SRC_DIR, OUT, PREVIEW_DIR
+    ap = argparse.ArgumentParser(description="Build the colorful-shiba series (svglib renderer)")
+    ap.add_argument("--series", default="shiba", help="series id under source/ and icons/")
+    args = ap.parse_args()
+    SRC_DIR = REPO_ROOT / "source" / args.series
+    OUT = REPO_ROOT / "icons" / args.series
+    PREVIEW_DIR = REPO_ROOT / "catalog" / args.series
     OUT.mkdir(parents=True, exist_ok=True)
     entries = []
     for path in sorted(SRC_DIR.glob("shiba-*.svg")):
@@ -219,15 +200,8 @@ def main() -> None:
         faithful, unmasked, foreground, color = build_variants(text)
         entries.append(build_one(path.stem, faithful, unmasked, foreground, color))
     make_previews(entries)
-    write_readme()
-
-    zp = OUT / "shiba_fullset.zip"
-    with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
-        for f in OUT.rglob("*"):
-            if f.is_file() and f != zp:
-                z.write(f, f.relative_to(OUT))
-    print(f"Output: {OUT}")
-    print(f"ZIP: {zp}")
+    print("Output:", OUT)
+    print("Previews:", PREVIEW_DIR)
 
 
 if __name__ == "__main__":

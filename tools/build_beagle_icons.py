@@ -14,28 +14,43 @@ Three render variants per semantic icon:
                 for Android 108dp adaptive foreground (kept inside 66dp safe zone)
 
 Then export to the same platform layout used by the shiba family.
+
+Usage
+-----
+    python tools/build_beagle_icons.py [--series <id>]
+
+The series id defaults to ``beagle-sunglasses``; inputs are read from
+``source/<series>/*.svg`` and outputs go to ``icons/<series>/`` plus previews
+in ``catalog/<series>/``. Requires Pillow + numpy and a headless Chrome
+(``CHROME_PATH`` env var overrides auto-detection).
 """
 from __future__ import annotations
 
-import importlib.util
-import io
+import argparse
+import os
 import re
+import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageDraw
 
-SRC_DIR = Path(r"D:/GITHUB_SKILL操作/workbench/_beagle_src")
-OUT = Path(r"D:/GITHUB_SKILL操作/workbench/bobby-ip-icons/icons/beagle-sunglasses")
-CHROME = r"C:/Program Files/Google/Chrome/Application/chrome.exe"
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import icon_export_lib as lib  # noqa: E402
 
-# Reuse platform helpers from the v2 pack.
-V2_PATH = Path(r"D:/GITHUB_SKILL操作/workbench/make_coolcat_icons_v2.py")
-spec = importlib.util.spec_from_file_location("v2icons", V2_PATH)
-v2 = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(v2)
+SRC_DIR = REPO_ROOT / "source" / "beagle-sunglasses"
+OUT = REPO_ROOT / "icons" / "beagle-sunglasses"
+PREVIEW_DIR = REPO_ROOT / "catalog" / "beagle-sunglasses"
+CHROME = (
+    os.environ.get("CHROME_PATH")
+    or shutil.which("chrome")
+    or shutil.which("google-chrome")
+    or r"C:/Program Files/Google/Chrome/Application/chrome.exe"
+)
 
 MASTER_PX = 1024
 IOS_SIZES = [
@@ -130,26 +145,26 @@ def build_one(name: str, faithful_svg: str, unmasked_svg: str, foreground_svg: s
     resize(unmasked, 1024).save(root / "apple" / "AppIcon-1024-unmasked.png")
     for label, size in IOS_SIZES:
         resize(unmasked, size).save(root / "apple" / "ios" / f"{label}.png")
-    v2.save_icns(unmasked, root / "apple" / f"{name}_unmasked.icns")
-    v2.save_icns(faithful, root / "apple" / f"{name}_rounded_preview.icns")
+    lib.save_icns(unmasked, root / "apple" / f"{name}_unmasked.icns")
+    lib.save_icns(faithful, root / "apple" / f"{name}_rounded_preview.icns")
 
     # Android adaptive
     rgb = tuple(int(bg[i:i + 2], 16) for i in (1, 3, 5))
     for size in [108, 216, 432, 1080]:
         Image.new("RGB", (size, size), rgb).save(root / "android" / "adaptive" / f"ic_launcher_background_{size}.png")
-        fg = v2.place_crop(foreground, size, 66 / 108)
+        fg = lib.place_crop(foreground, size, 66 / 108)
         fg.save(root / "android" / "adaptive" / f"ic_launcher_foreground_{size}.png")
         mono = fg.copy()
         arr = np.array(mono)
         arr[:, :, :3] = 255
         Image.fromarray(arr, "RGBA").save(root / "android" / "adaptive" / f"ic_launcher_monochrome_{size}.png")
-    v2.write_android_xml(root / "android" / "adaptive" / "ic_launcher.xml")
+    lib.write_android_xml(root / "android" / "adaptive" / "ic_launcher.xml")
 
     for size in [48, 72, 96, 144, 192, 512]:
         resize(unmasked, size).save(root / "android" / "legacy" / f"ic_launcher_{size}.png")
 
     # Windows
-    v2.save_ico(faithful, root / "windows" / f"{name}.ico")
+    lib.save_ico(faithful, root / "windows" / f"{name}.ico")
     for size in WIN_SIZES:
         resize(faithful, size).save(root / "windows" / f"AppList.targetsize-{size}.png")
 
@@ -164,8 +179,8 @@ def build_one(name: str, faithful_svg: str, unmasked_svg: str, foreground_svg: s
 
 
 def make_previews(entries: list[dict]) -> None:
-    prev = OUT / "previews"
-    prev.mkdir(exist_ok=True)
+    prev = PREVIEW_DIR
+    prev.mkdir(parents=True, exist_ok=True)
 
     sheet = Image.new("RGB", (1180, 660), (238, 238, 238))
     d = ImageDraw.Draw(sheet)
@@ -196,8 +211,28 @@ def make_previews(entries: list[dict]) -> None:
             d.text((x + 2, y + 153), label if i == 0 else "", fill=(20, 20, 20))
     masks.save(prev / "platform_masks_all.png")
 
+    # Small-size readability check on the first variant.
+    first = entries[0]
+    small = Image.new("RGB", (960, 230), (238, 238, 238))
+    d = ImageDraw.Draw(small)
+    for i, size in enumerate([16, 20, 24, 32, 48, 64, 96, 128]):
+        art = resize(first["faithful"], size)
+        if size < 128:
+            art = art.resize((128, 128), Image.Resampling.NEAREST)
+        x = 16 + i * 118
+        small.paste(art, (x, 25), art)
+        d.text((x, 160), str(size), fill=(20, 20, 20))
+    small.save(prev / "small_sizes.png")
+
 
 def main() -> None:
+    global SRC_DIR, OUT, PREVIEW_DIR
+    ap = argparse.ArgumentParser(description="Build the sunglasses-beagle series (Chrome SVG renderer)")
+    ap.add_argument("--series", default="beagle-sunglasses", help="series id under source/ and icons/")
+    args = ap.parse_args()
+    SRC_DIR = REPO_ROOT / "source" / args.series
+    OUT = REPO_ROOT / "icons" / args.series
+    PREVIEW_DIR = REPO_ROOT / "catalog" / args.series
     OUT.mkdir(parents=True, exist_ok=True)
     entries = []
     for path in sorted(SRC_DIR.glob("*.svg")):
@@ -206,6 +241,7 @@ def main() -> None:
         entries.append(build_one(path.stem, faithful, unmasked, foreground, bg))
     make_previews(entries)
     print("Output:", OUT)
+    print("Previews:", PREVIEW_DIR)
 
 
 if __name__ == "__main__":

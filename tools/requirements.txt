@@ -1,0 +1,7 @@
+# Runtime deps for tools/build_*.py
+Pillow>=10
+numpy>=1.26
+
+# Only needed by tools/build_shiba_icons.py (svglib renderer)
+svglib>=1.5
+reportlab>=4

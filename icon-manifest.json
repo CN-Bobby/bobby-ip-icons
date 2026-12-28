@@ -1,10 +1,51 @@
 {
-  "schema": "bobby-ip-icons/manifest/v2",
-  "version": "2.0.0",
-  "updated": "2026-12-20",
+  "schema": "bobby-ip-icons/manifest/v3",
+  "version": "2.1.0",
+  "updated": "2026-12-28",
   "owner": "Bobby (CN-Bobby)",
   "license": "See LICENSE.md - Bobby personal IP, no reuse without permission",
   "description": "Bobby 个人 IP 图标库：多系列、多平台、可持续扩展",
+  "conventions": {
+    "layout": "icons/<series>/<variant>/<platform>/（只有产物，无预览）",
+    "platform_children": {
+      "svg": [
+        "<variant>.svg",
+        "<variant>_unmasked.svg",
+        "<variant>_foreground.svg"
+      ],
+      "master": [
+        "<variant>_exact_alpha.png",
+        "<variant>_unmasked_square.png",
+        "<variant>_foreground.png"
+      ],
+      "apple": [
+        "AppIcon-1024-unmasked.png",
+        "<variant>_unmasked.icns",
+        "<variant>_rounded_preview.icns",
+        "ios/*.png (18)"
+      ],
+      "android": [
+        "adaptive/ic_launcher.xml",
+        "adaptive/ic_launcher_{background,foreground,monochrome}_{108,216,432,1080}.png",
+        "legacy/ic_launcher_{48,72,96,144,192,512}.png"
+      ],
+      "windows": [
+        "<variant>.ico (15 entries)",
+        "AppList.targetsize-*.png (15)"
+      ],
+      "web": [
+        "favicon-{16,32,48,64,180,192,512}.png",
+        "apple-touch-icon.png"
+      ]
+    },
+    "previews": "catalog/<series>/{palette_sheet,platform_masks_all,small_sizes}.png；catalog/all-series.png 为跨系列总览；预览不是生成输入",
+    "variant_id": "与 source/<series>/<variant>.svg 及 icons/<series>/<variant>/ 同名",
+    "source_vs_icon_svg": "source/<series>/<variant>.svg 是手改原稿；icons/<series>/<variant>/svg/<variant>.svg 是逐字节构建副本",
+    "svg_pure_vector": "三份 SVG 均不得含 <image> 或 base64 位图",
+    "color_format": "#RRGGBB 大写；仅配色类变体有 color",
+    "file_count": "series.file_count = icons/<series>/ 下全部文件数；variant.file_count = 该变体目录下文件数（不含预览）",
+    "hashes": "sha256 覆盖 source_svg 与 svg 三件套"
+  },
   "platform_rules": {
     "apple": "正方形未遮罩源图，系统加圆角，不提审 rounded_preview",
     "android": "108dp 画布，前景限制在 66dp 安全区，三层自适应图标",
@@ -26,96 +67,220 @@
       "name_en": "Colorful Shiba",
       "kind": "colorway",
       "description": "同一柴犬造型的 7 种配色变体",
+      "canvas": {
+        "viewBox": "0 0 420 420",
+        "master_px": 1260,
+        "renderer": "svglib"
+      },
+      "generator": "tools/build_shiba_icons.py",
       "source_dir": "source/shiba",
       "icons_dir": "icons/shiba",
+      "previews_dir": "catalog/shiba",
+      "preview_files": [
+        "palette_sheet.png",
+        "platform_masks_all.png",
+        "small_sizes.png"
+      ],
+      "variant_count": 7,
+      "file_count": 490,
       "variants": [
         {
           "id": "shiba-01",
           "label": "红",
+          "label_en": "Red",
           "color": "#EF4053",
           "dir": "icons/shiba/shiba-01",
-          "svg": "icons/shiba/shiba-01/svg/shiba-01.svg",
-          "master_transparent": "icons/shiba/shiba-01/master/shiba-01_exact_alpha.png",
-          "master_unmasked": "icons/shiba/shiba-01/master/shiba-01_unmasked_square.png",
-          "apple_main": "icons/shiba/shiba-01/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/shiba/shiba-01/windows/shiba-01.ico",
+          "source_svg": "source/shiba/shiba-01.svg",
+          "entry": {
+            "svg": "icons/shiba/shiba-01/svg/shiba-01.svg",
+            "svg_unmasked": "icons/shiba/shiba-01/svg/shiba-01_unmasked.svg",
+            "svg_foreground": "icons/shiba/shiba-01/svg/shiba-01_foreground.svg",
+            "master_exact_alpha": "icons/shiba/shiba-01/master/shiba-01_exact_alpha.png",
+            "master_unmasked_square": "icons/shiba/shiba-01/master/shiba-01_unmasked_square.png",
+            "master_foreground": "icons/shiba/shiba-01/master/shiba-01_foreground.png",
+            "apple_main": "icons/shiba/shiba-01/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/shiba/shiba-01/apple/shiba-01_unmasked.icns",
+            "apple_icns_preview": "icons/shiba/shiba-01/apple/shiba-01_rounded_preview.icns",
+            "android_launcher_xml": "icons/shiba/shiba-01/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/shiba/shiba-01/windows/shiba-01.ico"
+          },
+          "sha256": {
+            "source_svg": "a5a0efadb8ecdd377cd8f2743236751e97f433d93e5704a4d0f29507d811d1b5",
+            "svg": "a5a0efadb8ecdd377cd8f2743236751e97f433d93e5704a4d0f29507d811d1b5",
+            "svg_unmasked": "d4af2af99a7e3247c1cc58cc34be6f57aa4c2912ffc4193d1afa81707bf28639",
+            "svg_foreground": "a63e913755f343f845fe634020076257a6039a73788d6070f41463de1f03512c"
+          },
           "file_count": 70
         },
         {
           "id": "shiba-02",
           "label": "橙",
+          "label_en": "Orange",
           "color": "#F57429",
           "dir": "icons/shiba/shiba-02",
-          "svg": "icons/shiba/shiba-02/svg/shiba-02.svg",
-          "master_transparent": "icons/shiba/shiba-02/master/shiba-02_exact_alpha.png",
-          "master_unmasked": "icons/shiba/shiba-02/master/shiba-02_unmasked_square.png",
-          "apple_main": "icons/shiba/shiba-02/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/shiba/shiba-02/windows/shiba-02.ico",
+          "source_svg": "source/shiba/shiba-02.svg",
+          "entry": {
+            "svg": "icons/shiba/shiba-02/svg/shiba-02.svg",
+            "svg_unmasked": "icons/shiba/shiba-02/svg/shiba-02_unmasked.svg",
+            "svg_foreground": "icons/shiba/shiba-02/svg/shiba-02_foreground.svg",
+            "master_exact_alpha": "icons/shiba/shiba-02/master/shiba-02_exact_alpha.png",
+            "master_unmasked_square": "icons/shiba/shiba-02/master/shiba-02_unmasked_square.png",
+            "master_foreground": "icons/shiba/shiba-02/master/shiba-02_foreground.png",
+            "apple_main": "icons/shiba/shiba-02/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/shiba/shiba-02/apple/shiba-02_unmasked.icns",
+            "apple_icns_preview": "icons/shiba/shiba-02/apple/shiba-02_rounded_preview.icns",
+            "android_launcher_xml": "icons/shiba/shiba-02/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/shiba/shiba-02/windows/shiba-02.ico"
+          },
+          "sha256": {
+            "source_svg": "7a31275e667cab8c4233f5396ec6629da9c7329bf85be1aeed7c590172aea621",
+            "svg": "7a31275e667cab8c4233f5396ec6629da9c7329bf85be1aeed7c590172aea621",
+            "svg_unmasked": "d0a4ce0b181fc30f6b3632ad3e7a68a07811459decbf36ad1c6c985cd924ae88",
+            "svg_foreground": "a63e913755f343f845fe634020076257a6039a73788d6070f41463de1f03512c"
+          },
           "file_count": 70
         },
         {
           "id": "shiba-03",
           "label": "黄",
+          "label_en": "Yellow",
           "color": "#FFDA36",
           "dir": "icons/shiba/shiba-03",
-          "svg": "icons/shiba/shiba-03/svg/shiba-03.svg",
-          "master_transparent": "icons/shiba/shiba-03/master/shiba-03_exact_alpha.png",
-          "master_unmasked": "icons/shiba/shiba-03/master/shiba-03_unmasked_square.png",
-          "apple_main": "icons/shiba/shiba-03/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/shiba/shiba-03/windows/shiba-03.ico",
+          "source_svg": "source/shiba/shiba-03.svg",
+          "entry": {
+            "svg": "icons/shiba/shiba-03/svg/shiba-03.svg",
+            "svg_unmasked": "icons/shiba/shiba-03/svg/shiba-03_unmasked.svg",
+            "svg_foreground": "icons/shiba/shiba-03/svg/shiba-03_foreground.svg",
+            "master_exact_alpha": "icons/shiba/shiba-03/master/shiba-03_exact_alpha.png",
+            "master_unmasked_square": "icons/shiba/shiba-03/master/shiba-03_unmasked_square.png",
+            "master_foreground": "icons/shiba/shiba-03/master/shiba-03_foreground.png",
+            "apple_main": "icons/shiba/shiba-03/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/shiba/shiba-03/apple/shiba-03_unmasked.icns",
+            "apple_icns_preview": "icons/shiba/shiba-03/apple/shiba-03_rounded_preview.icns",
+            "android_launcher_xml": "icons/shiba/shiba-03/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/shiba/shiba-03/windows/shiba-03.ico"
+          },
+          "sha256": {
+            "source_svg": "a4292a3fa98e0c7cd27216f66fa7875af3b164955f5e2db1c631013c8078cb38",
+            "svg": "a4292a3fa98e0c7cd27216f66fa7875af3b164955f5e2db1c631013c8078cb38",
+            "svg_unmasked": "eb63e2980f5726a312d12992115d9fbe097c65fafefbf40a283a45520502f467",
+            "svg_foreground": "a63e913755f343f845fe634020076257a6039a73788d6070f41463de1f03512c"
+          },
           "file_count": 70
         },
         {
           "id": "shiba-04",
           "label": "绿",
+          "label_en": "Green",
           "color": "#30CA72",
           "dir": "icons/shiba/shiba-04",
-          "svg": "icons/shiba/shiba-04/svg/shiba-04.svg",
-          "master_transparent": "icons/shiba/shiba-04/master/shiba-04_exact_alpha.png",
-          "master_unmasked": "icons/shiba/shiba-04/master/shiba-04_unmasked_square.png",
-          "apple_main": "icons/shiba/shiba-04/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/shiba/shiba-04/windows/shiba-04.ico",
+          "source_svg": "source/shiba/shiba-04.svg",
+          "entry": {
+            "svg": "icons/shiba/shiba-04/svg/shiba-04.svg",
+            "svg_unmasked": "icons/shiba/shiba-04/svg/shiba-04_unmasked.svg",
+            "svg_foreground": "icons/shiba/shiba-04/svg/shiba-04_foreground.svg",
+            "master_exact_alpha": "icons/shiba/shiba-04/master/shiba-04_exact_alpha.png",
+            "master_unmasked_square": "icons/shiba/shiba-04/master/shiba-04_unmasked_square.png",
+            "master_foreground": "icons/shiba/shiba-04/master/shiba-04_foreground.png",
+            "apple_main": "icons/shiba/shiba-04/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/shiba/shiba-04/apple/shiba-04_unmasked.icns",
+            "apple_icns_preview": "icons/shiba/shiba-04/apple/shiba-04_rounded_preview.icns",
+            "android_launcher_xml": "icons/shiba/shiba-04/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/shiba/shiba-04/windows/shiba-04.ico"
+          },
+          "sha256": {
+            "source_svg": "25a9df07755ef6b2bb4ac0ae0e0cdbdb2e5fa8b57fa49ab36d142818f7f1e072",
+            "svg": "25a9df07755ef6b2bb4ac0ae0e0cdbdb2e5fa8b57fa49ab36d142818f7f1e072",
+            "svg_unmasked": "6697cebf5289b375177d6a9a947bcb4acfda3d30744ad0e012dc8732a446d901",
+            "svg_foreground": "a63e913755f343f845fe634020076257a6039a73788d6070f41463de1f03512c"
+          },
           "file_count": 70
         },
         {
           "id": "shiba-05",
           "label": "青",
+          "label_en": "Teal",
           "color": "#00D5C5",
           "dir": "icons/shiba/shiba-05",
-          "svg": "icons/shiba/shiba-05/svg/shiba-05.svg",
-          "master_transparent": "icons/shiba/shiba-05/master/shiba-05_exact_alpha.png",
-          "master_unmasked": "icons/shiba/shiba-05/master/shiba-05_unmasked_square.png",
-          "apple_main": "icons/shiba/shiba-05/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/shiba/shiba-05/windows/shiba-05.ico",
+          "source_svg": "source/shiba/shiba-05.svg",
+          "entry": {
+            "svg": "icons/shiba/shiba-05/svg/shiba-05.svg",
+            "svg_unmasked": "icons/shiba/shiba-05/svg/shiba-05_unmasked.svg",
+            "svg_foreground": "icons/shiba/shiba-05/svg/shiba-05_foreground.svg",
+            "master_exact_alpha": "icons/shiba/shiba-05/master/shiba-05_exact_alpha.png",
+            "master_unmasked_square": "icons/shiba/shiba-05/master/shiba-05_unmasked_square.png",
+            "master_foreground": "icons/shiba/shiba-05/master/shiba-05_foreground.png",
+            "apple_main": "icons/shiba/shiba-05/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/shiba/shiba-05/apple/shiba-05_unmasked.icns",
+            "apple_icns_preview": "icons/shiba/shiba-05/apple/shiba-05_rounded_preview.icns",
+            "android_launcher_xml": "icons/shiba/shiba-05/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/shiba/shiba-05/windows/shiba-05.ico"
+          },
+          "sha256": {
+            "source_svg": "4908b2e2d5434e71ea07d8c2d07842cd8e389fef744454f445b8f650944caca6",
+            "svg": "4908b2e2d5434e71ea07d8c2d07842cd8e389fef744454f445b8f650944caca6",
+            "svg_unmasked": "550485a583c45bf2f80a0c058171d7f41fbf708dd438d68b052414560e9161b6",
+            "svg_foreground": "a63e913755f343f845fe634020076257a6039a73788d6070f41463de1f03512c"
+          },
           "file_count": 70
         },
         {
           "id": "shiba-06",
           "label": "蓝",
+          "label_en": "Blue",
           "color": "#3475F6",
           "dir": "icons/shiba/shiba-06",
-          "svg": "icons/shiba/shiba-06/svg/shiba-06.svg",
-          "master_transparent": "icons/shiba/shiba-06/master/shiba-06_exact_alpha.png",
-          "master_unmasked": "icons/shiba/shiba-06/master/shiba-06_unmasked_square.png",
-          "apple_main": "icons/shiba/shiba-06/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/shiba/shiba-06/windows/shiba-06.ico",
+          "source_svg": "source/shiba/shiba-06.svg",
+          "entry": {
+            "svg": "icons/shiba/shiba-06/svg/shiba-06.svg",
+            "svg_unmasked": "icons/shiba/shiba-06/svg/shiba-06_unmasked.svg",
+            "svg_foreground": "icons/shiba/shiba-06/svg/shiba-06_foreground.svg",
+            "master_exact_alpha": "icons/shiba/shiba-06/master/shiba-06_exact_alpha.png",
+            "master_unmasked_square": "icons/shiba/shiba-06/master/shiba-06_unmasked_square.png",
+            "master_foreground": "icons/shiba/shiba-06/master/shiba-06_foreground.png",
+            "apple_main": "icons/shiba/shiba-06/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/shiba/shiba-06/apple/shiba-06_unmasked.icns",
+            "apple_icns_preview": "icons/shiba/shiba-06/apple/shiba-06_rounded_preview.icns",
+            "android_launcher_xml": "icons/shiba/shiba-06/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/shiba/shiba-06/windows/shiba-06.ico"
+          },
+          "sha256": {
+            "source_svg": "5748fdcdd1c0c114933dfea4d78db5efe9262bcf21f59436916e0c4f41f29d26",
+            "svg": "5748fdcdd1c0c114933dfea4d78db5efe9262bcf21f59436916e0c4f41f29d26",
+            "svg_unmasked": "d541e2e9bd49ca2ab9d6c42d4c27024d9ab2a0d37bc42e6bdbb45ad025ebca93",
+            "svg_foreground": "a63e913755f343f845fe634020076257a6039a73788d6070f41463de1f03512c"
+          },
           "file_count": 70
         },
         {
           "id": "shiba-07",
           "label": "紫",
+          "label_en": "Purple",
           "color": "#9250E9",
           "dir": "icons/shiba/shiba-07",
-          "svg": "icons/shiba/shiba-07/svg/shiba-07.svg",
-          "master_transparent": "icons/shiba/shiba-07/master/shiba-07_exact_alpha.png",
-          "master_unmasked": "icons/shiba/shiba-07/master/shiba-07_unmasked_square.png",
-          "apple_main": "icons/shiba/shiba-07/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/shiba/shiba-07/windows/shiba-07.ico",
+          "source_svg": "source/shiba/shiba-07.svg",
+          "entry": {
+            "svg": "icons/shiba/shiba-07/svg/shiba-07.svg",
+            "svg_unmasked": "icons/shiba/shiba-07/svg/shiba-07_unmasked.svg",
+            "svg_foreground": "icons/shiba/shiba-07/svg/shiba-07_foreground.svg",
+            "master_exact_alpha": "icons/shiba/shiba-07/master/shiba-07_exact_alpha.png",
+            "master_unmasked_square": "icons/shiba/shiba-07/master/shiba-07_unmasked_square.png",
+            "master_foreground": "icons/shiba/shiba-07/master/shiba-07_foreground.png",
+            "apple_main": "icons/shiba/shiba-07/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/shiba/shiba-07/apple/shiba-07_unmasked.icns",
+            "apple_icns_preview": "icons/shiba/shiba-07/apple/shiba-07_rounded_preview.icns",
+            "android_launcher_xml": "icons/shiba/shiba-07/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/shiba/shiba-07/windows/shiba-07.ico"
+          },
+          "sha256": {
+            "source_svg": "233f6a4f565f81d1b2a8c6891b66fc5beec50b024fbe0709b1e3024791cb4be6",
+            "svg": "233f6a4f565f81d1b2a8c6891b66fc5beec50b024fbe0709b1e3024791cb4be6",
+            "svg_unmasked": "d614f00ae0fe5570557cf5726f5abf50cf022a7452d3f8d7fed05d055bdd57df",
+            "svg_foreground": "a63e913755f343f845fe634020076257a6039a73788d6070f41463de1f03512c"
+          },
           "file_count": 70
         }
-      ],
-      "variant_count": 7,
-      "file_count": 494
+      ]
     },
     {
       "id": "beagle-sunglasses",
@@ -123,96 +288,213 @@
       "name_en": "Sunglasses Beagle",
       "kind": "semantic",
       "description": "同一比格犬造型的 7 种语义图标，右上角带特征徽章",
+      "canvas": {
+        "viewBox": "0 0 512 512",
+        "master_px": 1024,
+        "renderer": "chrome"
+      },
+      "generator": "tools/build_beagle_icons.py",
       "source_dir": "source/beagle-sunglasses",
       "icons_dir": "icons/beagle-sunglasses",
+      "previews_dir": "catalog/beagle-sunglasses",
+      "preview_files": [
+        "palette_sheet.png",
+        "platform_masks_all.png",
+        "small_sizes.png"
+      ],
+      "variant_count": 7,
+      "file_count": 490,
       "variants": [
         {
           "id": "main-agent",
           "label": "主智能体",
-          "en": "Main Agent",
+          "label_en": "Main Agent",
           "dir": "icons/beagle-sunglasses/main-agent",
-          "svg": "icons/beagle-sunglasses/main-agent/svg/main-agent.svg",
-          "master_transparent": "icons/beagle-sunglasses/main-agent/master/main-agent_exact_alpha.png",
-          "master_unmasked": "icons/beagle-sunglasses/main-agent/master/main-agent_unmasked_square.png",
-          "apple_main": "icons/beagle-sunglasses/main-agent/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/beagle-sunglasses/main-agent/windows/main-agent.ico",
+          "source_svg": "source/beagle-sunglasses/main-agent.svg",
+          "entry": {
+            "svg": "icons/beagle-sunglasses/main-agent/svg/main-agent.svg",
+            "svg_unmasked": "icons/beagle-sunglasses/main-agent/svg/main-agent_unmasked.svg",
+            "svg_foreground": "icons/beagle-sunglasses/main-agent/svg/main-agent_foreground.svg",
+            "master_exact_alpha": "icons/beagle-sunglasses/main-agent/master/main-agent_exact_alpha.png",
+            "master_unmasked_square": "icons/beagle-sunglasses/main-agent/master/main-agent_unmasked_square.png",
+            "master_foreground": "icons/beagle-sunglasses/main-agent/master/main-agent_foreground.png",
+            "apple_main": "icons/beagle-sunglasses/main-agent/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/beagle-sunglasses/main-agent/apple/main-agent_unmasked.icns",
+            "apple_icns_preview": "icons/beagle-sunglasses/main-agent/apple/main-agent_rounded_preview.icns",
+            "android_launcher_xml": "icons/beagle-sunglasses/main-agent/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/beagle-sunglasses/main-agent/windows/main-agent.ico"
+          },
+          "sha256": {
+            "source_svg": "9aaa2d8528c6fe2024f8758ff7cce5fca6e637f4820a0ca5478a169c36bacd07",
+            "svg": "9aaa2d8528c6fe2024f8758ff7cce5fca6e637f4820a0ca5478a169c36bacd07",
+            "svg_unmasked": "bcbd5497bf65b64bf6826bb0c30a6dfa49954dfe572e50d5c65fcab23aecb2dd",
+            "svg_foreground": "adb3aa7e52c85ba0b6d416162b78958f0d77f81f2ff5adf2e6ec5f2261b31b6d"
+          },
           "file_count": 70
         },
         {
           "id": "keyword",
           "label": "关键词",
-          "en": "Keyword",
+          "label_en": "Keyword",
           "dir": "icons/beagle-sunglasses/keyword",
-          "svg": "icons/beagle-sunglasses/keyword/svg/keyword.svg",
-          "master_transparent": "icons/beagle-sunglasses/keyword/master/keyword_exact_alpha.png",
-          "master_unmasked": "icons/beagle-sunglasses/keyword/master/keyword_unmasked_square.png",
-          "apple_main": "icons/beagle-sunglasses/keyword/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/beagle-sunglasses/keyword/windows/keyword.ico",
+          "source_svg": "source/beagle-sunglasses/keyword.svg",
+          "entry": {
+            "svg": "icons/beagle-sunglasses/keyword/svg/keyword.svg",
+            "svg_unmasked": "icons/beagle-sunglasses/keyword/svg/keyword_unmasked.svg",
+            "svg_foreground": "icons/beagle-sunglasses/keyword/svg/keyword_foreground.svg",
+            "master_exact_alpha": "icons/beagle-sunglasses/keyword/master/keyword_exact_alpha.png",
+            "master_unmasked_square": "icons/beagle-sunglasses/keyword/master/keyword_unmasked_square.png",
+            "master_foreground": "icons/beagle-sunglasses/keyword/master/keyword_foreground.png",
+            "apple_main": "icons/beagle-sunglasses/keyword/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/beagle-sunglasses/keyword/apple/keyword_unmasked.icns",
+            "apple_icns_preview": "icons/beagle-sunglasses/keyword/apple/keyword_rounded_preview.icns",
+            "android_launcher_xml": "icons/beagle-sunglasses/keyword/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/beagle-sunglasses/keyword/windows/keyword.ico"
+          },
+          "sha256": {
+            "source_svg": "206714f3dab0c6e4b88becb23970bc4644ba014e8c12070e7e73da44b240d88a",
+            "svg": "206714f3dab0c6e4b88becb23970bc4644ba014e8c12070e7e73da44b240d88a",
+            "svg_unmasked": "a4ebdfd0247024de9155a946e4a1a9d0b28b9eed6c806b4f412bb30ac9ce19e7",
+            "svg_foreground": "81f0934dbd4145ea6fc31aafbbfdbdace54ad0d3b216614b614f4cdf553c1515"
+          },
           "file_count": 70
         },
         {
           "id": "vision",
           "label": "视觉识别",
-          "en": "Vision",
+          "label_en": "Vision",
           "dir": "icons/beagle-sunglasses/vision",
-          "svg": "icons/beagle-sunglasses/vision/svg/vision.svg",
-          "master_transparent": "icons/beagle-sunglasses/vision/master/vision_exact_alpha.png",
-          "master_unmasked": "icons/beagle-sunglasses/vision/master/vision_unmasked_square.png",
-          "apple_main": "icons/beagle-sunglasses/vision/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/beagle-sunglasses/vision/windows/vision.ico",
+          "source_svg": "source/beagle-sunglasses/vision.svg",
+          "entry": {
+            "svg": "icons/beagle-sunglasses/vision/svg/vision.svg",
+            "svg_unmasked": "icons/beagle-sunglasses/vision/svg/vision_unmasked.svg",
+            "svg_foreground": "icons/beagle-sunglasses/vision/svg/vision_foreground.svg",
+            "master_exact_alpha": "icons/beagle-sunglasses/vision/master/vision_exact_alpha.png",
+            "master_unmasked_square": "icons/beagle-sunglasses/vision/master/vision_unmasked_square.png",
+            "master_foreground": "icons/beagle-sunglasses/vision/master/vision_foreground.png",
+            "apple_main": "icons/beagle-sunglasses/vision/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/beagle-sunglasses/vision/apple/vision_unmasked.icns",
+            "apple_icns_preview": "icons/beagle-sunglasses/vision/apple/vision_rounded_preview.icns",
+            "android_launcher_xml": "icons/beagle-sunglasses/vision/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/beagle-sunglasses/vision/windows/vision.ico"
+          },
+          "sha256": {
+            "source_svg": "967795ef03d2b58558c2a26d915fee148d526708d768dddb2a4d15e5a2cb7587",
+            "svg": "967795ef03d2b58558c2a26d915fee148d526708d768dddb2a4d15e5a2cb7587",
+            "svg_unmasked": "f55a537085522a447fcb32939e5035bafea244a5ba7453e6edec287f096d4f95",
+            "svg_foreground": "53928640c0f0553e46e2ab49628a710580bcaa0c16d79ffe49ed96e72b1949f1"
+          },
           "file_count": 70
         },
         {
           "id": "trend",
           "label": "趋势",
-          "en": "Trend",
+          "label_en": "Trend",
           "dir": "icons/beagle-sunglasses/trend",
-          "svg": "icons/beagle-sunglasses/trend/svg/trend.svg",
-          "master_transparent": "icons/beagle-sunglasses/trend/master/trend_exact_alpha.png",
-          "master_unmasked": "icons/beagle-sunglasses/trend/master/trend_unmasked_square.png",
-          "apple_main": "icons/beagle-sunglasses/trend/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/beagle-sunglasses/trend/windows/trend.ico",
+          "source_svg": "source/beagle-sunglasses/trend.svg",
+          "entry": {
+            "svg": "icons/beagle-sunglasses/trend/svg/trend.svg",
+            "svg_unmasked": "icons/beagle-sunglasses/trend/svg/trend_unmasked.svg",
+            "svg_foreground": "icons/beagle-sunglasses/trend/svg/trend_foreground.svg",
+            "master_exact_alpha": "icons/beagle-sunglasses/trend/master/trend_exact_alpha.png",
+            "master_unmasked_square": "icons/beagle-sunglasses/trend/master/trend_unmasked_square.png",
+            "master_foreground": "icons/beagle-sunglasses/trend/master/trend_foreground.png",
+            "apple_main": "icons/beagle-sunglasses/trend/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/beagle-sunglasses/trend/apple/trend_unmasked.icns",
+            "apple_icns_preview": "icons/beagle-sunglasses/trend/apple/trend_rounded_preview.icns",
+            "android_launcher_xml": "icons/beagle-sunglasses/trend/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/beagle-sunglasses/trend/windows/trend.ico"
+          },
+          "sha256": {
+            "source_svg": "d4a2dc38e7b45d0a0f0a399d699a6c9d166ac6dba087736e23deeb84fed5e389",
+            "svg": "d4a2dc38e7b45d0a0f0a399d699a6c9d166ac6dba087736e23deeb84fed5e389",
+            "svg_unmasked": "6c20ef19fe4534fafcd60f2eb66109ab33661b6308c308f6fc383072c713f1cb",
+            "svg_foreground": "bc6eb62b76d1c028494e8d9592372a76fa26775b9a57566916d1ee0f46f7551e"
+          },
           "file_count": 70
         },
         {
           "id": "data",
           "label": "数据",
-          "en": "Data",
+          "label_en": "Data",
           "dir": "icons/beagle-sunglasses/data",
-          "svg": "icons/beagle-sunglasses/data/svg/data.svg",
-          "master_transparent": "icons/beagle-sunglasses/data/master/data_exact_alpha.png",
-          "master_unmasked": "icons/beagle-sunglasses/data/master/data_unmasked_square.png",
-          "apple_main": "icons/beagle-sunglasses/data/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/beagle-sunglasses/data/windows/data.ico",
+          "source_svg": "source/beagle-sunglasses/data.svg",
+          "entry": {
+            "svg": "icons/beagle-sunglasses/data/svg/data.svg",
+            "svg_unmasked": "icons/beagle-sunglasses/data/svg/data_unmasked.svg",
+            "svg_foreground": "icons/beagle-sunglasses/data/svg/data_foreground.svg",
+            "master_exact_alpha": "icons/beagle-sunglasses/data/master/data_exact_alpha.png",
+            "master_unmasked_square": "icons/beagle-sunglasses/data/master/data_unmasked_square.png",
+            "master_foreground": "icons/beagle-sunglasses/data/master/data_foreground.png",
+            "apple_main": "icons/beagle-sunglasses/data/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/beagle-sunglasses/data/apple/data_unmasked.icns",
+            "apple_icns_preview": "icons/beagle-sunglasses/data/apple/data_rounded_preview.icns",
+            "android_launcher_xml": "icons/beagle-sunglasses/data/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/beagle-sunglasses/data/windows/data.ico"
+          },
+          "sha256": {
+            "source_svg": "b5ee71fba7c2c7ff89ea953e1b2a02cd2c6900e3433b50ace86eeb49eb0470f4",
+            "svg": "b5ee71fba7c2c7ff89ea953e1b2a02cd2c6900e3433b50ace86eeb49eb0470f4",
+            "svg_unmasked": "c73c4198a401d898d42c5ff7b68b5f667f99cafa15d8312135dd883de411c556",
+            "svg_foreground": "9ab4dcee81af991709c1aa798671275fec633935988622ca692dc6c408f2bc58"
+          },
           "file_count": 70
         },
         {
           "id": "idea",
           "label": "创意",
-          "en": "Idea",
+          "label_en": "Idea",
           "dir": "icons/beagle-sunglasses/idea",
-          "svg": "icons/beagle-sunglasses/idea/svg/idea.svg",
-          "master_transparent": "icons/beagle-sunglasses/idea/master/idea_exact_alpha.png",
-          "master_unmasked": "icons/beagle-sunglasses/idea/master/idea_unmasked_square.png",
-          "apple_main": "icons/beagle-sunglasses/idea/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/beagle-sunglasses/idea/windows/idea.ico",
+          "source_svg": "source/beagle-sunglasses/idea.svg",
+          "entry": {
+            "svg": "icons/beagle-sunglasses/idea/svg/idea.svg",
+            "svg_unmasked": "icons/beagle-sunglasses/idea/svg/idea_unmasked.svg",
+            "svg_foreground": "icons/beagle-sunglasses/idea/svg/idea_foreground.svg",
+            "master_exact_alpha": "icons/beagle-sunglasses/idea/master/idea_exact_alpha.png",
+            "master_unmasked_square": "icons/beagle-sunglasses/idea/master/idea_unmasked_square.png",
+            "master_foreground": "icons/beagle-sunglasses/idea/master/idea_foreground.png",
+            "apple_main": "icons/beagle-sunglasses/idea/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/beagle-sunglasses/idea/apple/idea_unmasked.icns",
+            "apple_icns_preview": "icons/beagle-sunglasses/idea/apple/idea_rounded_preview.icns",
+            "android_launcher_xml": "icons/beagle-sunglasses/idea/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/beagle-sunglasses/idea/windows/idea.ico"
+          },
+          "sha256": {
+            "source_svg": "50e2649fd59d27253fbfc052a98c04a3f0e87e1ab47cf3e64b2e89fc6a0c66c9",
+            "svg": "50e2649fd59d27253fbfc052a98c04a3f0e87e1ab47cf3e64b2e89fc6a0c66c9",
+            "svg_unmasked": "6293d8eb256fdbbad0d48222960658c9198283663c6270cc07c555d037a582d4",
+            "svg_foreground": "31ba4fdfb3162f04963d8d29d271aaea52eb32596cd5906d6100e38bb7de99a6"
+          },
           "file_count": 70
         },
         {
           "id": "automation",
           "label": "自动化",
-          "en": "Automation",
+          "label_en": "Automation",
           "dir": "icons/beagle-sunglasses/automation",
-          "svg": "icons/beagle-sunglasses/automation/svg/automation.svg",
-          "master_transparent": "icons/beagle-sunglasses/automation/master/automation_exact_alpha.png",
-          "master_unmasked": "icons/beagle-sunglasses/automation/master/automation_unmasked_square.png",
-          "apple_main": "icons/beagle-sunglasses/automation/apple/AppIcon-1024-unmasked.png",
-          "windows_ico": "icons/beagle-sunglasses/automation/windows/automation.ico",
+          "source_svg": "source/beagle-sunglasses/automation.svg",
+          "entry": {
+            "svg": "icons/beagle-sunglasses/automation/svg/automation.svg",
+            "svg_unmasked": "icons/beagle-sunglasses/automation/svg/automation_unmasked.svg",
+            "svg_foreground": "icons/beagle-sunglasses/automation/svg/automation_foreground.svg",
+            "master_exact_alpha": "icons/beagle-sunglasses/automation/master/automation_exact_alpha.png",
+            "master_unmasked_square": "icons/beagle-sunglasses/automation/master/automation_unmasked_square.png",
+            "master_foreground": "icons/beagle-sunglasses/automation/master/automation_foreground.png",
+            "apple_main": "icons/beagle-sunglasses/automation/apple/AppIcon-1024-unmasked.png",
+            "apple_icns": "icons/beagle-sunglasses/automation/apple/automation_unmasked.icns",
+            "apple_icns_preview": "icons/beagle-sunglasses/automation/apple/automation_rounded_preview.icns",
+            "android_launcher_xml": "icons/beagle-sunglasses/automation/android/adaptive/ic_launcher.xml",
+            "windows_ico": "icons/beagle-sunglasses/automation/windows/automation.ico"
+          },
+          "sha256": {
+            "source_svg": "c958f380ba3271a77736c60f6bf48db976ee5bdf90bddc5bf81fa15f97e52ec1",
+            "svg": "c958f380ba3271a77736c60f6bf48db976ee5bdf90bddc5bf81fa15f97e52ec1",
+            "svg_unmasked": "7e50c4e2f32ae1db35a139a5bf6aa19bc7f4805433f016d072a9825698c54754",
+            "svg_foreground": "13e34e30e56a1cc41e04e66f6d4958aad5ea745c09a91e555736a9df3c87cfb8"
+          },
           "file_count": 70
         }
-      ],
-      "variant_count": 7,
-      "file_count": 492
+      ]
     }
   ]
 }

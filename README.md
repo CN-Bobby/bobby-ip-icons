@@ -45,14 +45,17 @@ bobby-ip-icons/
 ├── AGENTS.md                 agent 操作指南与新增系列 SOP
 ├── icon-manifest.json        机器可读总清单
 ├── LICENSE.md                权属声明
-├── catalog/                  全库视觉总览
-├── source/                   原始矢量源（按系列隔离）
+├── catalog/                  派生预览（只给人看，非生成输入）
+│   ├── all-series.png        跨系列总览（14 个变体）
+│   ├── shiba/                系列预览：palette_sheet.png / platform_masks_all.png / small_sizes.png
+│   └── beagle-sunglasses/    系列预览：palette_sheet.png / platform_masks_all.png / small_sizes.png
+├── source/                   原始矢量源（按系列隔离，唯一手改入口）
 │   ├── shiba/                shiba-01..07.svg
 │   └── beagle-sunglasses/    main-agent..automation.svg
-├── icons/                    生成产物（按系列 → 变体 → 平台）
+├── icons/                    生成产物（按系列 → 变体 → 平台，不含预览）
 │   ├── shiba/
 │   │   ├── shiba-01/
-│   │   │   ├── svg/          原始 / 未遮罩 / 前景 SVG
+│   │   │   ├── svg/          矢量：忠实件（与 source/ 逐字节一致）/ 未遮罩 / 前景
 │   │   │   ├── master/       高清母版 PNG（透明 / 方形 / 前景）
 │   │   │   ├── apple/        AppIcon-1024 + iOS 全套 + ICNS
 │   │   │   ├── android/      adaptive 108dp 三层 + legacy
@@ -61,7 +64,7 @@ bobby-ip-icons/
 │   │   └── ...
 │   └── beagle-sunglasses/
 │       └── ...
-└── tools/                    可复用生成脚本
+└── tools/                    生成脚本 + 校验脚本（见 tools/README.md）
 ```
 
 ## 怎么用
@@ -84,10 +87,19 @@ bobby-ip-icons/
 - **Windows 桌面图标**：保留透明轮廓，提供多尺寸 ICO。
 - **Android 自适应图标**：前景内容控制在 66dp 可见安全区内（108dp 画布），不要自带圆角或阴影。
 - **母版**：`master/*_exact_alpha.png` 为忠实透明原图；`*_unmasked_square.png` 为未遮罩方形源。
+- **预览与产物分离**：`catalog/` 只放总览与系列预览图；`icons/` 只放可直接交付的产物，不放 `previews/`、编辑器画布文件（`*.miora`）等中间物。
+
+## 校验
+
+```bash
+python tools/validate_icons.py
+```
+
+检查 `icon-manifest.json`（schema v3）与实物是否一致：每个变体必须正好 70 个文件、路径与 `entry` 全部存在、`sha256` 与文件一致、`icons/.../svg/<变体>.svg` 是 `source/` 的原样副本、SVG 纯矢量无位图、`catalog/<系列>/` 预览齐全且 `icons/` 下没有 `previews/` 或 `*.miora` 之类的杂物。纯标准库，不需要装依赖。
 
 ## 新增图标系列
 
-见 [`AGENTS.md`](AGENTS.md) 的「新增系列 SOP」。核心三步：源 SVG 放进 `source/<新系列>/`，生成产物放进 `icons/<新系列>/`，更新 `icon-manifest.json`。
+见 [`AGENTS.md`](AGENTS.md) 的「新增系列 SOP」。核心三步：源 SVG 放进 `source/<新系列>/`，生成产物放进 `icons/<新系列>/`，更新 `icon-manifest.json` 后跑一遍校验。
 
 ## 权属
 
